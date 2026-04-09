@@ -1,6 +1,6 @@
 const { users } = require('./users');
 const dayjs = require('dayjs');
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID } = require('crypto');
 
 // Build some conversations between tutor/member/admin
 const member = users.find((u) => u.role === 'member');
@@ -42,7 +42,7 @@ const messages = [];
 
 function addMessage(conversationId, senderId, content, minutesAgo, attachments = []) {
   const msg = {
-    id: uuidv4(),
+    id: randomUUID(),
     conversationId,
     senderId,
     content,

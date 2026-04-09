@@ -2,143 +2,165 @@
 title Tutor Support System - Overview Class Diagram
 left to right direction
 skinparam linetype ortho
+skinparam classAttributeIconSize 0
 
 class User {
-  +id: string
-  +username: string
-  +name: string
-  +email: string
-  +role: enum(admin, tutor, member)
-  +avatar: string
-  +skills: string[]
-  +settings: NotificationSetting
+  -id: string
+  -username: string
+  -password: string
+  -name: string
+  -mssv: string
+  -email: string
+  -role: enum(admin, tutor, member)
+  -avatar: string
+  -skills: string[]
+  -settings: NotificationSetting
+  -devices: Device[]
+  -status: string
+}
+
+class Device {
+  -id: string
+  -name: string
+  -lastLogin: datetime
 }
 
 class Session {
-  +id: string
-  +tutorId: string
-  +tutorName: string
-  +subject: string
-  +date: date
-  +startTime: string
-  +endTime: string
-  +location: string
-  +type: enum(online, offline)
-  +link: string
-  +maxStudents: number
-  +registered: number
-  +status: enum(scheduled, cancelled, completed)
-  +students: string[]
+  -id: string
+  -tutorId: string
+  -tutorName: string
+  -subject: string
+  -date: date
+  -startTime: string
+  -endTime: string
+  -location: string
+  -type: enum(online, offline)
+  -link: string
+  -maxStudents: number
+  -registered: number
+  -status: enum(scheduled, cancelled, completed)
+  -students: string[]
+  -rating: number
 }
 
 class PairRequest {
-  +id: string
-  +studentId: string
-  +studentName: string
-  +tutorId: string
-  +status: enum(pending, accepted, rejected)
-  +createdAt: datetime
+  -id: string
+  -studentId: string
+  -studentName: string
+  -tutorId: string
+  -status: enum(pending, accepted, rejected)
+  -createdAt: datetime
 }
 
 class Conversation {
-  +id: string
-  +participants: string[]
-  +type: enum(direct, group)
-  +lastMessage: Message
-  +unreadCount: number
-  +isMarked: boolean
-  +isMuted: boolean
+  -id: string
+  -participants: string[]
+  -type: enum(direct, group)
+  -title: string
+  -lastMessage: Message
+  -unread: Map<userId, number>
+  -isMarked: boolean
+  -isMuted: boolean
 }
 
 class Message {
-  +id: string
-  +conversationId: string
-  +senderId: string
-  +content: string
-  +attachments: Attachment[]
-  +timestamp: datetime
-  +isRead: boolean
+  -id: string
+  -conversationId: string
+  -senderId: string
+  -content: string
+  -attachments: Attachment[]
+  -timestamp: datetime
 }
 
 class Attachment {
-  +id: string
-  +name: string
-  +url: string
-  +size: string
+  -id: string
+  -name: string
+  -mime: string
+  -size: string
+  -url: string
 }
 
 class Notification {
-  +id: string
-  +recipientId: string
-  +type: enum(session_reminder, pairing, feedback, progress, system)
-  +title: string
-  +content: string
-  +channels: string[]
-  +priority: enum(low, normal, high)
-  +status: enum(unread, read)
-  +createdAt: datetime
-  +scheduledAt: datetime
+  -id: string
+  -recipientId: string
+  -type: enum(session_reminder, pairing, feedback, progress, system)
+  -title: string
+  -content: string
+  -channels: string[]
+  -priority: enum(low, normal, high)
+  -status: enum(unread, read)
+  -createdAt: datetime
+  -scheduledAt: datetime
 }
 
 class NotificationSetting {
-  +inApp: boolean
-  +email: boolean
-  +sms: boolean
+  -emailNotif: boolean
+  -appNotif: boolean
+  -publicProfile: boolean
+  -allowContact: boolean
 }
 
 class Feedback {
-  +id: string
-  +sessionId: string
-  +studentId: string
-  +tutorId: string
-  +subject: string
-  +ratings: Rating
-  +goodPoints: string
-  +improvements: string
-  +comment: string
-  +recommend: boolean
-  +anonymous: boolean
-  +status: enum(draft, published)
-  +tutorViewed: boolean
-  +createdAt: datetime
+  -id: string
+  -sessionId: string
+  -studentId: string
+  -tutorId: string
+  -subject: string
+  -ratings: Rating
+  -goodPoints: string
+  -improvements: string
+  -comment: string
+  -recommend: boolean
+  -anonymous: boolean
+  -status: enum(draft, published)
+  -tutorViewed: boolean
+  -createdAt: datetime
 }
 
 class Rating {
-  +quality: number
-  +knowledge: number
-  +communication: number
-  +helpfulness: number
-  +timeManagement: number
+  -quality: number
+  -knowledge: number
+  -communication: number
+  -helpfulness: number
+  -timeManagement: number
 }
 
 class Resource {
-  +id: string
-  +name: string
-  +description: string
-  +category: enum(lecture, exercise, reference)
-  +uploadedBy: string
-  +uploadDate: date
-  +size: string
-  +type: string
-  +url: string
-  +storedName: string
+  -id: string
+  -name: string
+  -description: string
+  -category: enum(lecture, exercise, reference)
+  -uploadedBy: string
+  -uploadDate: date
+  -size: string
+  -type: string
+  -url: string
+  -storedName: string
 }
 
 class Progress {
-  +id: string
-  +studentId: string
-  +studentName: string
-  +completed: number
-  +total: number
-  +percentage: number
-  +lastUpdate: date
+  -id: string
+  -studentId: string
+  -studentName: string
+  -completed: number
+  -total: number
+  -percentage: number
+  -lastUpdate: date
 }
 
 class Report {
-  +type: string
-  +dateRange: string
-  +format: enum(pdf, excel)
-  +payload: object
+  -type: string
+  -dateRange: string
+  -format: enum(pdf, excel)
+  -payload: object
+}
+
+package Analytics {
+  class ReportEntry {
+    -metric: string
+    -value: number
+    -groupBy: string
+  }
 }
 
 User "1" -- "0..*" Session : tutors
@@ -155,5 +177,10 @@ User "1" -- "0..*" Feedback : tutors
 User "1" -- "0..*" Resource : uploads
 User "1" -- "0..*" Progress : tracks (tutor)
 Report "1" -- "0..*" User : generated by admin
+Device "*" -- "1" User
+ReportEntry "*" -- "*" Session
+ReportEntry "*" -- "*" Feedback
+ReportEntry "*" -- "*" Conversation
+ReportEntry "*" -- "*" Resource
 
 @enduml

@@ -2,6 +2,7 @@
 title Auth & User Module
 left to right direction
 skinparam linetype ortho
+skinparam classAttributeIconSize 0
 
 class AuthController {
   +login(username, password)
@@ -22,27 +23,32 @@ class UserController {
 }
 
 class User {
-  +id: string
-  +username: string
-  +name: string
-  +email: string
-  +role: string
-  +avatar: string
-  +skills: string[]
-  +settings: NotificationSetting
+  -id: string
+  -username: string
+  -password: string
+  -name: string
+  -mssv: string
+  -email: string
+  -phone: string
+  -role: string
+  -avatar: string
+  -skills: string[]
+  -settings: NotificationSetting
+  -devices: Device[]
+  -status: string
 }
 
 class Device {
-  +id: string
-  +name: string
-  +lastLogin: datetime
+  -id: string
+  -name: string
+  -lastLogin: datetime
 }
 
 class NotificationSetting {
-  +emailNotif: boolean
-  +appNotif: boolean
-  +publicProfile: boolean
-  +allowContact: boolean
+  -emailNotif: boolean
+  -appNotif: boolean
+  -publicProfile: boolean
+  -allowContact: boolean
 }
 
 AuthController --> User : issues JWT

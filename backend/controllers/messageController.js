@@ -2,7 +2,8 @@ const fs = require('fs');
 const path = require('path');
 const { conversations, messages } = require('../data/messages');
 const { users } = require('../data/users');
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID } = require('crypto');
+const { findUploadedFilePath } = require('../utils/uploads');
 
 function listConversations(req, res) {
   const userId = req.user.userId;
@@ -87,7 +88,7 @@ function sendMessage(req, res) {
     return res.status(400).json({ success: false, error: { code: 'INVALID_INPUT', message: 'Nội dung trống' } });
   }
   const msg = {
-    id: uuidv4(),
+    id: randomUUID(),
     conversationId,
     senderId: req.user.userId,
     content: content || '',
@@ -123,7 +124,7 @@ function uploadFile(req, res) {
   return res.status(201).json({
     success: true,
     data: {
-      id: uuidv4(),
+      id: randomUUID(),
       name: file.originalname,
       size: file.size,
       url: `/uploads/messages/${file.filename}`,
@@ -147,8 +148,8 @@ function downloadAttachment(req, res) {
     return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'Không tìm thấy tệp đính kèm' } });
   }
   const fileName = path.basename(attachment.url);
-  const filePath = path.join(process.cwd(), 'uploads', 'messages', fileName);
-  if (!fs.existsSync(filePath)) {
+  const filePath = findUploadedFilePath('messages', fileName);
+  if (!filePath || !fs.existsSync(filePath)) {
     return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'File không tồn tại trên server' } });
   }
   return res.download(filePath, attachment.name);

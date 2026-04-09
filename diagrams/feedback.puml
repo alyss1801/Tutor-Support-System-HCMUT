@@ -2,6 +2,7 @@
 title Feedback Module
 left to right direction
 skinparam linetype ortho
+skinparam classAttributeIconSize 0
 
 class FeedbackController {
   +list(filters)
@@ -15,46 +16,46 @@ class FeedbackController {
 }
 
 class Feedback {
-  +id: string
-  +sessionId: string
-  +studentId: string
-  +tutorId: string
-  +subject: string
-  +ratings: Rating
-  +goodPoints: string
-  +improvements: string
-  +comment: string
-  +recommend: boolean
-  +anonymous: boolean
-  +status: enum(draft, published)
-  +tutorViewed: boolean
-  +createdAt: datetime
+  -id: string
+  -sessionId: string
+  -studentId: string
+  -tutorId: string
+  -subject: string
+  -ratings: Rating
+  -goodPoints: string
+  -improvements: string
+  -comment: string
+  -recommend: boolean
+  -anonymous: boolean
+  -status: enum(draft, published)
+  -tutorViewed: boolean
+  -createdAt: datetime
 }
 
 class Rating {
-  +quality: number
-  +knowledge: number
-  +communication: number
-  +helpfulness: number
-  +timeManagement: number
+  -quality: number
+  -knowledge: number
+  -communication: number
+  -helpfulness: number
+  -timeManagement: number
 }
 
 class Session {
-  +id: string
-  +tutorId: string
-  +studentIds: string[]
+  -id: string
+  -tutorId: string
+  -studentIds: string[]
 }
 
 class User {
-  +id: string
-  +role: string
+  -id: string
+  -role: string
 }
 
 FeedbackController --> Feedback
 FeedbackController --> Session
 Feedback "1" -- "1" Session
 Feedback "1" -- "1" Rating
-User "1" -- "0..*" Feedback : tutors receive
-User "1" -- "0..*" Feedback : students submit
+User "1" -- "0..*" Feedback : tutor
+User "1" -- "0..*" Feedback : student
 
 @enduml

@@ -1,4 +1,4 @@
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID } = require('crypto');
 const { users } = require('../data/users');
 
 const sanitize = (user) => {
@@ -71,7 +71,7 @@ function adminCreate(req, res) {
   }
 
   const newUser = {
-    id: uuidv4(),
+    id: randomUUID(),
     username,
     password,
     role,

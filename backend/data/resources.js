@@ -1,4 +1,4 @@
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID } = require('crypto');
 const { users } = require('./users');
 const path = require('path');
 const fs = require('fs');
@@ -28,7 +28,7 @@ const documents = pdfFiles.map((file, idx) => {
     size = '—';
   }
   return {
-    id: uuidv4(),
+    id: randomUUID(),
     name: file,
     description: `Tài liệu demo #${idx + 1}`,
     category: ['lecture', 'exercise', 'reference'][idx % 3],
@@ -47,7 +47,7 @@ members.forEach((m, idx) => {
   const completed = (idx % 10) + 1;
   const total = 10 + (idx % 5);
   progresses.push({
-    id: uuidv4(),
+    id: randomUUID(),
     studentId: m.id,
     studentName: m.name,
     completed,
@@ -60,7 +60,7 @@ members.forEach((m, idx) => {
 const backups = [];
 for (let i = 0; i < 5; i += 1) {
   backups.push({
-    id: uuidv4(),
+    id: randomUUID(),
     filename: `backup-2025-11-${20 + i}.sql`,
     createdAt: `2025-11-${20 + i}T00:00:00Z`,
     size: `${(Math.random() * 100 + 20).toFixed(1)} MB`,

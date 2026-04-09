@@ -64,6 +64,56 @@ tutor-support-system/
    ```
 3. Đăng nhập với một tài khoản demo, hệ thống sẽ tự điều hướng dashboard theo vai trò.
 
+## Deploy lên Vercel (1 project cho cả frontend + backend)
+Project đã có sẵn cấu hình monorepo trong `vercel.json`:
+- Frontend build từ `frontend/` (Vite output `frontend/dist`)
+- Backend Express chạy dạng Serverless Function từ `backend/server.js`
+- Route `/api/*` và `/uploads/*` trỏ vào backend
+
+### 1) Chuẩn bị
+1. Tạo tài khoản Vercel và cài CLI:
+   ```bash
+   npm i -g vercel
+   ```
+2. Ở thư mục gốc project (`CNPM_IMPLE`), đăng nhập:
+   ```bash
+   vercel login
+   ```
+
+### 2) Tạo project trên Vercel
+Trong thư mục gốc, chạy:
+```bash
+vercel
+```
+Khi được hỏi:
+- Set up and deploy? chọn `Y`
+- Which scope? chọn account/team của bạn
+- Link to existing project? chọn `N` (lần đầu)
+- Project name: nhập tên bạn muốn
+- In which directory is your code located? chọn `./`
+
+### 3) Cấu hình Environment Variables
+Vào Vercel Dashboard > Project > Settings > Environment Variables và thêm:
+- `JWT_SECRET`: chuỗi bí mật bất kỳ (bắt buộc)
+
+Tuỳ chọn:
+- `VITE_API_URL`: để trống nếu dùng cùng domain (`/api`), hoặc set URL backend nếu tách domain.
+
+### 4) Deploy production
+```bash
+vercel --prod
+```
+
+### 5) Kiểm tra sau deploy
+Mở URL Vercel và test nhanh:
+- `GET /api/health` trả về `{ success: true, data: 'ok' }`
+- Đăng nhập bằng tài khoản demo
+- Mở các màn hình có avatar/tài liệu/đính kèm để xác nhận route `/uploads/*`
+
+### Lưu ý về upload trên Vercel
+- Vercel Serverless chỉ ghi file tạm trong `/tmp` (ephemeral), không lưu bền vững giữa các lần scale/redeploy.
+- Với production thực tế, nên chuyển file upload sang dịch vụ object storage (S3, Cloudinary, Supabase Storage, ...).
+
 ## API (tóm tắt các endpoint hiện có)
 - Auth: `POST /api/auth/login`, `POST /api/auth/logout`
 - User: `GET /api/users/profile`, `PUT /api/users/profile`, `PATCH /api/users/avatar`, `PUT /api/users/password`

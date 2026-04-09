@@ -2,6 +2,7 @@
 title Resources Module
 left to right direction
 skinparam linetype ortho
+skinparam classAttributeIconSize 0
 
 class ResourceController {
   +listResources()
@@ -15,38 +16,38 @@ class ResourceController {
 }
 
 class Resource {
-  +id: string
-  +name: string
-  +description: string
-  +category: enum(lecture, exercise, reference)
-  +uploadedBy: string
-  +uploadDate: date
-  +size: string
-  +type: string
-  +url: string
-  +storedName: string
+  -id: string
+  -name: string
+  -description: string
+  -category: enum(lecture, exercise, reference)
+  -uploadedBy: string
+  -uploadDate: date
+  -size: string
+  -type: string
+  -url: string
+  -storedName: string
 }
 
 class Progress {
-  +id: string
-  +studentId: string
-  +studentName: string
-  +completed: number
-  +total: number
-  +percentage: number
-  +lastUpdate: date
+  -id: string
+  -studentId: string
+  -studentName: string
+  -completed: number
+  -total: number
+  -percentage: number
+  -lastUpdate: date
 }
 
 class Backup {
-  +id: string
-  +filename: string
-  +createdAt: datetime
-  +size: string
+  -id: string
+  -filename: string
+  -createdAt: datetime
+  -size: string
 }
 
 class User {
-  +id: string
-  +role: string
+  -id: string
+  -role: string
 }
 
 ResourceController --> Resource

@@ -2,6 +2,7 @@
 title Reporting Module
 left to right direction
 skinparam linetype ortho
+skinparam classAttributeIconSize 0
 
 class ReportController {
   +overview()
@@ -13,43 +14,49 @@ class ReportController {
 }
 
 class OverviewReport {
-  +totalSessions: number
-  +totalTutors: number
-  +totalStudents: number
-  +avgRating: number
-  +trendData: object[]
+  -totalSessions: number
+  -totalTutors: number
+  -totalStudents: number
+  -avgRating: number
+  -trendData: object[]
 }
 
 class TutorMetrics {
-  +activeTutors: number
-  +activityRate: number
-  +avgHours: number
-  +recordRate: number
+  -activeTutors: number
+  -activityRate: number
+  -avgHours: number
+  -recordRate: number
 }
 
 class StudentMetrics {
-  +totalStudents: number
-  +activeRate: number
-  +atRisk: number
+  -totalStudents: number
+  -activeRate: number
+  -atRisk: number
 }
 
 class SessionMetrics {
-  +totalHours: number
-  +successRate: number
-  +cancelRate: number
+  -totalHours: number
+  -successRate: number
+  -cancelRate: number
 }
 
 class FeedbackSummary {
-  +avgSatisfaction: number
-  +totalFeedback: number
-  +responseRate: number
-  +ratingDistribution: object
+  -avgSatisfaction: number
+  -totalFeedback: number
+  -responseRate: number
+  -ratingDistribution: object
 }
 
 class ExportRequest {
-  +type: enum(overview, tutor, student, session, feedback)
-  +dateRange: string
-  +format: enum(pdf, excel)
+  -type: enum(overview, tutor, student, session, feedback)
+  -dateRange: string
+  -format: enum(pdf, excel)
+}
+
+class ReportEntry {
+  -metric: string
+  -value: number
+  -groupBy: string
 }
 
 ReportController --> OverviewReport
@@ -58,5 +65,6 @@ ReportController --> StudentMetrics
 ReportController --> SessionMetrics
 ReportController --> FeedbackSummary
 ReportController --> ExportRequest
+ReportController --> ReportEntry
 
 @enduml

@@ -8,7 +8,7 @@ export default function TutorResources() {
   const [status, setStatus] = useState('');
   const [file, setFile] = useState(null);
   const [form, setForm] = useState({ description: '', category: 'lecture' });
-  const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
+  const apiBase = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:3000/api' : '/api');
 
   const load = () => {
     api

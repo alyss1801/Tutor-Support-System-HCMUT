@@ -2,16 +2,22 @@
 title Messaging Module
 left to right direction
 skinparam linetype ortho
+skinparam classAttributeIconSize 0
 
 class MessageController {
   +listConversations(userId, filters)
   +listMessages(conversationId)
-  +createConversation(participants, type)
+  +createConversation(participants, type, title)
   +sendMessage(conversationId, senderId, content, attachments)
   +deleteMessage(id)
   +deleteConversation(id)
   +markConversation(conversationId)
   +muteConversation(conversationId)
+  +markConversationRead(conversationId, userId)
+  +removeParticipant(conversationId, userId)
+  +searchUsers(query)
+  +uploadFile(file)
+  +downloadAttachment(attachmentId)
 }
 
 class PresenceController {
@@ -21,43 +27,48 @@ class PresenceController {
 }
 
 class Conversation {
-  +id: string
-  +participants: string[]
-  +type: enum(direct, group)
-  +lastMessage: Message
-  +unreadCount: number
-  +isMarked: boolean
-  +isMuted: boolean
+  -id: string
+  -participants: string[]
+  -type: enum(direct, group)
+  -title: string
+  -lastMessage: Message
+  -unread: Map<userId, number>
+  -isMarked: boolean
+  -isMuted: boolean
 }
 
 class Message {
-  +id: string
-  +conversationId: string
-  +senderId: string
-  +content: string
-  +attachments: Attachment[]
-  +timestamp: datetime
-  +isRead: boolean
+  -id: string
+  -conversationId: string
+  -senderId: string
+  -content: string
+  -attachments: Attachment[]
+  -timestamp: datetime
 }
 
 class Attachment {
-  +id: string
-  +name: string
-  +url: string
-  +size: string
+  -id: string
+  -name: string
+  -mime: string
+  -url: string
+  -size: number
 }
 
 class User {
-  +id: string
-  +role: string
+  -id: string
+  -role: string
+  -name: string
+  -avatar: string
 }
 
 MessageController --> Conversation
 MessageController --> Message
 MessageController --> Attachment
-PresenceController --> User : tracks status
+PresenceController ..> User : tracks status
 Conversation "1" -- "0..*" Message
 Message "0..*" -- "0..*" Attachment
-User "1" -- "0..*" Conversation : participates
+User "1" -- "0..*" Conversation : participant
+Attachment "*" -- "1" Message : belongs
+User "1" -- "0..*" Message : sender
 
 @enduml

@@ -2,8 +2,7 @@ const express = require('express');
 const auth = require('../middleware/auth');
 const roleCheck = require('../middleware/roleCheck');
 const multer = require('multer');
-const path = require('path');
-const fs = require('fs');
+const { resolveUploadDir } = require('../utils/uploads');
 const {
   listResources,
   uploadResource,
@@ -16,8 +15,7 @@ const {
 } = require('../controllers/resourceController');
 
 const router = express.Router();
-const uploadDir = path.join(__dirname, '..', 'uploads', 'resources');
-if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
+const uploadDir = resolveUploadDir('resources');
 const upload = multer({ dest: uploadDir, limits: { fileSize: 20 * 1024 * 1024 } }); // 20MB
 
 router.use(auth);

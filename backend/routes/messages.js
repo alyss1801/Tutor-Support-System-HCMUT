@@ -1,8 +1,7 @@
 const express = require('express');
 const auth = require('../middleware/auth');
 const multer = require('multer');
-const path = require('path');
-const fs = require('fs');
+const { resolveUploadDir } = require('../utils/uploads');
 const {
   listConversations,
   getMessages,
@@ -20,8 +19,7 @@ const {
 } = require('../controllers/messageController');
 
 const router = express.Router();
-const uploadDir = path.join(__dirname, '..', 'uploads', 'messages');
-if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
+const uploadDir = resolveUploadDir('messages');
 const upload = multer({ dest: uploadDir, limits: { fileSize: 20 * 1024 * 1024 } }); // 20MB
 
 router.use(auth);

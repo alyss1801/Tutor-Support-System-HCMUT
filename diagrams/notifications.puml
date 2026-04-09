@@ -2,6 +2,7 @@
 title Notifications Module
 left to right direction
 skinparam linetype ortho
+skinparam classAttributeIconSize 0
 
 class NotificationController {
   +list(recipientId, filters)
@@ -16,28 +17,29 @@ class NotificationController {
 }
 
 class Notification {
-  +id: string
-  +recipientId: string
-  +type: enum(session_reminder, pairing, feedback, progress, system)
-  +title: string
-  +content: string
-  +channels: string[]
-  +priority: enum(low, normal, high)
-  +status: enum(unread, read)
-  +createdAt: datetime
-  +scheduledAt: datetime
+  -id: string
+  -recipientId: string
+  -type: enum(session_reminder, pairing, feedback, progress, system)
+  -title: string
+  -content: string
+  -channels: string[]
+  -priority: enum(low, normal, high)
+  -status: enum(unread, read)
+  -createdAt: datetime
+  -scheduledAt: datetime
 }
 
 class NotificationSetting {
-  +recipientId: string
-  +inApp: boolean
-  +email: boolean
-  +sms: boolean
+  -recipientId: string
+  -emailNotif: boolean
+  -appNotif: boolean
+  -publicProfile: boolean
+  -allowContact: boolean
 }
 
 class User {
-  +id: string
-  +role: string
+  -id: string
+  -role: string
 }
 
 NotificationController --> Notification

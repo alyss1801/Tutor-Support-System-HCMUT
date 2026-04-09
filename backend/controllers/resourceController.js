@@ -1,7 +1,8 @@
 const path = require('path');
 const fs = require('fs');
 const { documents, progresses, backups } = require('../data/resources');
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID } = require('crypto');
+const { findUploadedFilePath } = require('../utils/uploads');
 
 function listResources(req, res) {
   return res.json({ success: true, data: documents });
@@ -15,7 +16,7 @@ function uploadResource(req, res) {
   }
   const ext = path.extname(file.originalname).replace('.', '') || 'bin';
   const doc = {
-    id: uuidv4(),
+    id: randomUUID(),
     name: file.originalname,
     description,
     category,
@@ -48,8 +49,8 @@ function downloadResource(req, res) {
     // Mock docs chưa upload thật: trả metadata
     return res.json({ success: true, data: doc });
   }
-  const filePath = path.join(process.cwd(), 'uploads', 'resources', doc.storedName);
-  if (!fs.existsSync(filePath)) {
+  const filePath = findUploadedFilePath('resources', doc.storedName);
+  if (!filePath || !fs.existsSync(filePath)) {
     return res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'File không tồn tại trên server' } });
   }
   return res.download(filePath, doc.name);
@@ -77,7 +78,7 @@ function adminBackups(req, res) {
 
 function createBackup(req, res) {
   const backup = {
-    id: uuidv4(),
+    id: randomUUID(),
     filename: `backup-${new Date().toISOString().slice(0, 10)}.sql`,
     createdAt: new Date().toISOString(),
     size: `${(Math.random() * 120 + 20).toFixed(1)} MB`,

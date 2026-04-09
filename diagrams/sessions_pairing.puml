@@ -2,6 +2,7 @@
 title Sessions & Pairing Module
 left to right direction
 skinparam linetype ortho
+skinparam classAttributeIconSize 0
 
 class SessionController {
   +listSessions(filters)
@@ -22,39 +23,42 @@ class PairingController {
 }
 
 class Session {
-  +id: string
-  +tutorId: string
-  +subject: string
-  +date: date
-  +startTime: string
-  +endTime: string
-  +location: string
-  +type: enum(online, offline)
-  +link: string
-  +maxStudents: number
-  +registered: number
-  +status: enum(scheduled, cancelled, completed)
-  +students: string[]
+  -id: string
+  -tutorId: string
+  -tutorName: string
+  -subject: string
+  -date: date
+  -startTime: string
+  -endTime: string
+  -location: string
+  -type: enum(online, offline)
+  -link: string
+  -maxStudents: number
+  -registered: number
+  -status: enum(scheduled, cancelled, completed)
+  -students: string[]
+  -rating: number
 }
 
 class PairRequest {
-  +id: string
-  +studentId: string
-  +tutorId: string
-  +status: enum(pending, accepted, rejected)
-  +createdAt: datetime
+  -id: string
+  -studentId: string
+  -studentName: string
+  -tutorId: string
+  -status: enum(pending, accepted, rejected)
+  -createdAt: datetime
 }
 
 class Notification {
-  +id: string
-  +recipientId: string
-  +type: string
-  +status: enum(unread, read)
+  -id: string
+  -recipientId: string
+  -type: string
+  -status: enum(unread, read)
 }
 
 class User {
-  +id: string
-  +role: string
+  -id: string
+  -role: string
 }
 
 SessionController --> Session
@@ -64,5 +68,6 @@ PairingController --> Notification : emits on request/decision
 User "1" -- "0..*" Session : tutor owns
 User "0..*" -- "0..*" Session : registers
 User "1" -- "0..*" PairRequest : requester/receiver
+Notification "0..*" --> "1" Session : reminders
 
 @enduml

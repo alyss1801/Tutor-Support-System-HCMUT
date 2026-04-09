@@ -1,7 +1,7 @@
 const { pairRequests } = require('../data/pairRequests');
 const { users } = require('../data/users');
 const { notifications } = require('../data/notifications');
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID } = require('crypto');
 
 function listTutors(req, res) {
   const tutors = users.filter((u) => u.role === 'tutor').map((u) => ({
@@ -27,7 +27,7 @@ function sendPairRequest(req, res) {
     return res.status(409).json({ success: false, error: { code: 'DUPLICATE', message: 'Đã gửi yêu cầu trước đó' } });
   }
   const request = {
-    id: uuidv4(),
+    id: randomUUID(),
     studentId: req.user.userId,
     studentName: users.find((u) => u.id === req.user.userId)?.name || 'Student',
     tutorId,
